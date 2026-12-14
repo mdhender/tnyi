@@ -121,7 +121,13 @@ Open question: what is the full list of tags?
 
 Examples: `direction: NE, mode: flight, cost: 15`, and `direction: W, mode: wagon, impassable: true`.
 
-`hidden` will become a structure that defines what an actor needs to see the exit.
+- An entity can use an exit only if it meets the move order rules (see [Movement]({{< relref "movement#using-an-exit" >}})).
+
+{{< callout type="warning" >}}
+`hidden` is true or false for now.
+It is expected to become a list of requirements, such as an artifact or a skill, where meeting any one entry lets an actor see the exit.
+Its form is not yet decided.
+{{< /callout >}}
 
 Example: a safe passage through reefs.
 Hex W is water, and its NE neighbour, hex L, is land.
@@ -129,19 +135,14 @@ W gives these exits for NE:
 
 | Direction | Mode of travel | Impassable | Hidden |
 | --------- | -------------- | ---------- | ------ |
-| NE | sail   |      | `sailing-5` |
+| NE | sail   |      | true |
 | NE | walk   | true |   |
 | NE | ride   | true |   |
 | NE | wagon  | true |   |
 | NE | flight | true |   |
 
-`sailing-5` is the planned structure's form: what an actor needs to see the exit.
-
-{{< callout type="warning" >}}
-Open questions:
-What does an actor that cannot see a hidden exit get when it moves that way: the engine's cost, or no move?
-What is the form of the structure that replaces `hidden`?
-{{< /callout >}}
+While `hidden` is true or false, no actor can see the sail exit, so no actor can move NE from W by any mode.
+Once `hidden` becomes a list of requirements, an actor that meets one (for example, a sailing skill) will see the exit and can sail NE at the engine's cost.
 
 ## Gates
 
