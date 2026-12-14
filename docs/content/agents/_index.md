@@ -15,6 +15,7 @@ The [Map]({{< relref "map" >}}) page sets the grid, coordinates, directions, hex
 The [Movement]({{< relref "movement" >}}) page sets the modes of travel and the cost of moving between hexes.
 The [Generators]({{< relref "generators" >}}) page sets what generators produce and how their output reaches the game.
 The [World model]({{< relref "world-model" >}}) page sets the structure of every generator's output: metadata, regions, hexes, edges, exits, and locations.
+The [World model JSON]({{< relref "world-model-json" >}}) page sets the layout of the JSON file that stores it.
 The [Polities]({{< relref "polities" >}}) page sets who controls a polity and what happens when an account loses one.
 
 {{< callout type="warning" >}}

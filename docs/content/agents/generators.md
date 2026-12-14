@@ -19,8 +19,13 @@ Random draws in a generator follow the [PRNG]({{< relref "prng#generators" >}}) 
 - The world model is independent of the generator that writes it, and of how it is stored (for example, JSON or SQLite tables).
 - A world model a generator writes is the same as one a game master could write by hand.
 - The world model's metadata holds the generator's seed.
+- The primary store for a world model is a JSON file (see [World model JSON]({{< relref "world-model-json" >}})).
 - Loading a world model into the datastore is a separate step from generating it.
 - Starting positions come from their own generator, in a workflow separate from generating the world.
+
+{{< callout type="warning" >}}
+Deferred: the workflow that loads a world model file into the datastore the engine uses is not yet defined.
+{{< /callout >}}
 
 ## In the application
 

@@ -4,6 +4,7 @@ weight: 45
 ---
 
 Rules for the [world model]({{< relref "/rulebook/reference/glossary#world-model" >}}): the output of every [generator]({{< relref "generators" >}}).
+Its primary store is a JSON file (see [World model JSON]({{< relref "world-model-json" >}})).
 
 {{< callout type="warning" >}}
 The world model is not yet fully defined.
@@ -29,6 +30,7 @@ The world model is not yet fully defined.
 
 - The world model has exactly one root region.
 - A region has a name.
+  Region names need not be unique.
 - A region may contain sub-regions.
   Regions form a tree of any depth.
 - Every hex is defined in exactly one region of the tree.
@@ -175,6 +177,14 @@ Open question: what other properties does a location have?
 - A hex or region may set `uncontrolled` to override a polity inherited from a region above it.
 - A location inherits controlled-by from its parent location.
   A location not inside another location inherits it from its hex.
+- A world generator never sets controlled-by.
+  It has no knowledge of players or polities.
+  In its output, every hex and location is `uncontrolled`.
+
+{{< callout type="warning" >}}
+Open question: does controlled-by belong in the world model, or is it set only after the world model is loaded, for example from the starting positions generator?
+The example below sets it, which no world generator can do.
+{{< /callout >}}
 
 Example:
 
