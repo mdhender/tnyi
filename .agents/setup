@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Copyright (c) 2026 Michael D Henderson.
+# SPDX-License-Identifier: MIT
+#
+# Prepares an Amp orb to build and serve the documentation site in docs/.
+# Hugo needs Go to fetch the Hextra theme, which is a Hugo module.
+set -euo pipefail
+
+HUGO_VERSION=0.172.3
+GO_VERSION=1.27.5
+
+step() { printf '\n== %s (%ss)\n' "$1" "$SECONDS"; }
+
+step "Go $GO_VERSION"
+if [[ "$(/usr/local/go/bin/go version 2>/dev/null)" != "go version go$GO_VERSION "* ]]; then
+  curl -fsSL --compressed "https://go.dev/dl/go$GO_VERSION.linux-amd64.tar.gz" -o /tmp/go.tgz
+  sudo rm -rf /usr/local/go
+  sudo tar -C /usr/local -xzf /tmp/go.tgz
+  rm /tmp/go.tgz
+fi
+sudo ln -sf /usr/local/go/bin/go /usr/local/go/bin/gofmt /usr/local/bin/
+
+step "Hugo extended $HUGO_VERSION"
+if [[ "$(hugo version 2>/dev/null)" != "hugo v$HUGO_VERSION-"* ]]; then
+  mkdir -p /tmp/hugo
+  curl -fsSL --compressed "https://github.com/gohugoio/hugo/releases/download/v$HUGO_VERSION/hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz" -o /tmp/hugo/hugo.tgz
+  tar -C /tmp/hugo -xzf /tmp/hugo/hugo.tgz hugo
+  sudo install -m 0755 /tmp/hugo/hugo /usr/local/bin/hugo
+  rm -rf /tmp/hugo
+fi
+
+step "Hugo modules"
+(cd docs && hugo mod graph >/dev/null)
+
+step "Done"

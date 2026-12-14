@@ -1,0 +1,14 @@
+services:
+  docs:
+    # Hugo dev server with drafts, behind the orb portal.
+    # portal.yaml adds preload headers that match --liveReloadPort 443 and the /docs/ base path.
+    command: >-
+      hugo server --buildDrafts --config hugo.yaml,portal.yaml
+      --bind 127.0.0.1 --port "$PORT"
+      --baseURL "$(echo "$PUBLIC_URL" | sed 's:/*$::')/docs/" --appendPort=false --liveReloadPort 443
+    cwd: docs
+    health: /docs/
+    portal:
+      url: /docs/
+      title: T'Nyi docs
+      description: Hugo dev server with drafts. Pages reload as they change.
