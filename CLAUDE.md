@@ -195,7 +195,8 @@ Conventions:
 
 ## Repository
 
-The default branch is `main`. There is no remote yet; do not create one.
+The default branch is `main`.
+The remote is `origin`, at `https://github.com/mdhender/tnyi`; push only when asked.
 Before committing, `hugo --gc --minify` must build with no errors or warnings.
 Do not commit build output (see `.gitignore`).
 New source files (Go, scripts) start with:
