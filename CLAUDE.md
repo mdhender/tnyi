@@ -6,12 +6,15 @@ Guidance for coding agents working in this repository.
 
 `tnyi` holds the rules and documentation for **T'Nyi**, a turn-based 4X game (explore, expand, exploit, exterminate) in the style of 1980s play-by-mail games, played on the web: players submit orders and read turn reports through a web site.
 
-- The module is `github.com/mdhender/tnyi`.
+- The repository is `github.com/mdhender/tnyi`.
   Never derive names from the local directory.
-- The site is built with [Hugo](https://gohugo.io/) (extended) and the [Hextra](https://imfing.github.io/hextra/) theme, organized by [Diátaxis](https://diataxis.fr/).
-  `go.mod` doubles as the Hugo module file, so Hextra is a Hugo module, not a Git submodule or a copied theme.
-- The game is served at `https://tnyi.pbbgaming.com`.
-  Use that address in examples.
+- The documentation site lives in `docs/`, built with [Hugo](https://gohugo.io/) (extended) and the [Hextra](https://imfing.github.io/hextra/) theme, organized by [Diátaxis](https://diataxis.fr/).
+  `docs/go.mod` (`module docs`) is the Hugo module file, so Hextra is a Hugo module, not a Git submodule or a copied theme.
+  Because `docs/` has its own `go.mod`, the application's root module excludes it without an `ignore` directive.
+- The application will live at the repository root, beside `docs/`.
+- The game is served at `https://tnyi.pbbgaming.com`, and the documentation at `https://tnyi.pbbgaming.com/docs/`.
+  Caddy, on the same droplet, serves both.
+  Use these addresses in examples.
 - Each installation's datastore holds exactly one game.
   A second game needs a second installation.
 - The sibling directories (`../tnyc`, `../tnye`, and so on) belong to a different game, T'Nyc.
@@ -82,7 +85,7 @@ When a fact matters to several audiences, give it one home and link to it from t
 Load the `diataxis` skill whenever you write, review, classify, or restructure a page, and consult its reference files rather than working from memory.
 
 ```text
-content/
+docs/content/
   _index.md        Home: who each section is for
   rulebook/        explanation/, how-to/, reference/, tutorials/
   gamemaster/      how-to/, explanation/
@@ -99,21 +102,22 @@ content/
 - Landing pages (`_index.md`) introduce what is below them in prose, not as a bare list of links.
   Keep lists to about seven items.
   Group longer ones under headings.
-- The glossary lives at `rulebook/reference/glossary.md`.
+- The glossary lives at `docs/content/rulebook/reference/glossary.md`.
   Use its terms exactly across the whole site, and add a term there before using it elsewhere.
 - Improve one thing at a time, each change complete enough to publish.
   Do not plan a grand restructuring.
 
 ## Hugo and Hextra
 
-Run from the repository root:
+Run these commands from `docs/`.
+Paths in this section are relative to `docs/`.
 
-| Task                            | Command                                    |
-| ------------------------------- | ------------------------------------------ |
-| Dev server with drafts at :1313 | `hugo server --buildDrafts`                |
-| Production build into `public/` | `hugo --gc --minify`                       |
-| Fetch or update Hextra          | `hugo mod get -u github.com/imfing/hextra` |
-| Tidy module requirements        | `hugo mod tidy`                            |
+| Task                                  | Command                                    |
+| ------------------------------------- | ------------------------------------------ |
+| Dev server with drafts at :1313/docs/ | `hugo server --buildDrafts`                |
+| Production build into `public/`       | `hugo --gc --minify`                       |
+| Fetch or update Hextra                | `hugo mod get -u github.com/imfing/hextra` |
+| Tidy module requirements              | `hugo mod tidy`                            |
 
 - `hugo --gc --minify` must finish with no errors and no warnings before work is done or committed.
 - Site configuration lives in `hugo.yaml`.
@@ -150,6 +154,7 @@ Run from the repository root:
 - Create GitHub labels as needed.
 - Do not create GitHub Actions workflows or other GitHub CI.
   Run checks locally instead.
+- Code is licensed under MIT (`LICENSE`), and the documentation under CC BY 4.0 (`docs/LICENSE`).
 - New source files (Go, scripts) start with:
 
   ```go
