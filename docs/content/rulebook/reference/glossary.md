@@ -22,3 +22,8 @@ See [PRNG]({{< relref "/agents/prng" >}}) in the agent reference.
 
 The number a [PRNG](#prng) starts from.
 See [PRNG]({{< relref "/agents/prng#seeds" >}}) in the agent reference.
+
+## Temporal data
+
+Data that keeps every value it has had, each tagged with the turn from which it took effect, so the game can tell what was true at any turn.
+See [How the game keeps its history]({{< relref "/gamemaster/explanation/temporal-data" >}}).
