@@ -8,7 +8,7 @@ The terms used throughout this site, in alphabetical order.
 ## Master seed
 
 The [seed](#seed) the game uses to resolve turns.
-The game master sets it, and players never see it.
+The game master sets it, can change it from one turn to the next, and players never see it.
 It need not match the seeds used to build the galaxy.
 See [PRNG]({{< relref "/agents/prng#seeds" >}}) in the agent reference.
 

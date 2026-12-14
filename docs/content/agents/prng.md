@@ -35,13 +35,12 @@ For why the rules are this way, see [Seeds and repeatable results]({{< relref "/
 
 ### Engine
 
-- The engine draws from the game's master seed.
+- The game has one master seed, stored in the datastore with the game data.
+- The master seed may change during a game.
+  The datastore records each change with the turn number from which it takes effect.
+- A turn draws from the master seed in effect at that turn.
 - The master seed is independent of every generator seed.
   It may equal one, or differ from all of them.
-
-{{< callout type="warning" >}}
-Open: where the master seed is stored, and whether it may change during a game.
-{{< /callout >}}
 
 ### Generators
 
@@ -54,16 +53,28 @@ Open: where the master seed is stored, and whether it may change during a game.
 ## Paths
 
 - A path is an ordered list of labels that keys a stream of draws.
-- A path's source is seeded from the SHA-256 hash of the seed followed by the path's labels, each label preceded by its length.
+- A path's source is seeded from the SHA-256 hash of the input below.
+  All integers are big-endian.
+
+  | Part           | Bytes |
+  | -------------- | ----- |
+  | Seed           | 8, the `uint64` seed |
+  | For each label, in path order | 4, the `uint32` length of the label's UTF-8 bytes, then those bytes |
+
 - The source takes as many leading bytes of the hash as it needs as seed: 16 for PCG, 32 for ChaCha8.
+- PCG's first seed is hash bytes 0 to 7, and its second is bytes 8 to 15, each read as a big-endian `uint64`.
 - Draws on one path never change the draws on another path.
 - The rules state that each process is deterministic.
   A process draws from more than one path only where its rules say it splits its draws into separate streams, as combat may.
 - Path names are set by the implementation, not by the rules.
 
-{{< callout type="warning" >}}
-Open: the byte encoding of the hash input (the seed's byte order, how a label becomes bytes, and the width and byte order of each length prefix), and the byte order used to read PCG's two `uint64` seeds from the first 16 bytes.
-{{< /callout >}}
+Example, with seed `0x3c6ef372fe94f82b` and the path `("alpha", "β")`:
+
+| Value        | Hex |
+| ------------ | --- |
+| Hash input   | `3c6ef372fe94f82b` `00000005` `616c706861` `00000002` `ceb2` |
+| SHA-256      | `77259ad5b99884b12bef22cfeca1d963941c28aeae8941f3cc3048990ed4059e` |
+| PCG seeds    | `0x77259ad5b99884b1`, `0x2bef22cfeca1d963` |
 
 ## Expected implementation
 

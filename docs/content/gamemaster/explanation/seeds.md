@@ -26,6 +26,10 @@ The generators and the engine take separate seeds.
 You might build the galaxy and starting positions with one seed, then play the game from a different [master seed]({{< relref "/rulebook/reference/glossary#master-seed" >}}).
 The choice is yours: whoever runs a generator or a game sets its seed.
 
+The master seed is stored with the game, and you can change it during the game.
+A change takes effect from a given turn.
+Earlier turns keep the seed they were played with, so running one of them again still gives the same result.
+
 Each generator takes its own seed, and some can borrow the seed another generator used.
 Whatever seed a generator uses, it records a copy, with its own version number, in the metadata of what it produces.
 That record stays with the output, so you can see later which seed and version built it, and replace one generator's output with another's.
