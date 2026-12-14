@@ -12,13 +12,18 @@ The site is built with [Hugo](https://gohugo.io/) (extended) and the [Hextra](ht
 The module is `github.com/mdhender/tnyi`; never derive names from the local directory.
 `go.mod` doubles as the Hugo module file, so Hextra is pulled in as a Hugo module, not as a Git submodule or a copied theme.
 
+The application is built with Laravel for Go (Laravel's Go backend, module `go.laravel.com`; not the PHP framework) with a SQLite datastore.
+`~/Software/mdhender/ec/esv1` is an example of a Laravel for Go application; read it to learn the framework's conventions, but it is a different game, so never take rules or terms from it.
+That is an implementation detail: it belongs in the operator handbook and the agent reference, never in the rulebook.
+Each installation's datastore holds exactly one game; running a second game means a second installation.
+
 The directories next to this one (`../tnyc`, `../tnye`, and so on) belong to a different game, T'Nyc.
 They are not sources for T'Nyi; do not copy rules, terms, or examples from them.
 
 ## Writing the rules
 
 The rules are being designed here, as they are written.
-This repository is the source of truth for T'Nyi's game behavior; there is no engine or other implementation yet.
+This repository is the source of truth for T'Nyi's game behavior.
 
 - The project owner decides the rules.
   Write down rules they have stated; never invent a rule, number, or mechanic to fill a gap.
@@ -29,14 +34,15 @@ This repository is the source of truth for T'Nyi's game behavior; there is no en
 
 ## Audiences
 
-The site serves four audiences, each with its own section.
+The site serves five audiences, each with its own section.
 Each audience leans on different Diátaxis types; write the kinds of page the audience needs, not all four everywhere.
 
 | Section       | Audience       | Focus                                          | Mostly                   | Sometimes   |
 | ------------- | -------------- | ---------------------------------------------- | ------------------------ | ----------- |
 | `rulebook/`   | Players        | The rules, entering orders, reading reports    | Explanation, how-to      | Reference, tutorials |
 | `gamemaster/` | Game masters   | Generators and the workflows for running games | How-to                   | Explanation |
-| `admin/`      | Administrators | Installing and operating the site and services | How-to                   | Explanation |
+| `operator/`   | Operators      | Installing and running the application on a server | How-to               | Explanation |
+| `admin/`      | Administrators | Managing the application from within it        | How-to                   | Explanation |
 | `agents/`     | Coding agents  | A terse reference manual for implementing      | Reference                | (none)      |
 
 Write for the reader of the section you are in.
@@ -55,10 +61,38 @@ A short tutorial ("your first turn") is welcome once the game is playable.
 Mostly how-to guides, organized around the generators (galaxies, starting positions, and so on) and the workflows of running a game: setting it up, running a turn, fixing a mistake.
 Explanation covers what a generator's settings do to a game and why the workflows are shaped the way they are.
 
-### Administrators (`admin/`)
+### Operators and administrators
+
+These are two roles, often held by the same person.
+Keep them apart in the docs and use the terms exactly:
+
+- The **operator** installs and runs the application on the server: the systemd service, the environment files, the database, upgrades, backups, and logs.
+  The operator works in a shell, not in the application.
+- The **administrator** manages the application from within it, through its web interface: accounts, settings, and the like.
+
+A page is for one role.
+When a task crosses roles, give each role its own page and link them.
+
+### Operators (`operator/`)
 
 Mostly how-to guides for installing, configuring, upgrading, backing up, and troubleshooting.
 Explanation covers the architecture and the reasons behind operational choices.
+
+Setting up a new game is an operator workflow, in this order:
+
+1. Set up the systemd service.
+2. Configure the environment files.
+3. Initialize the database by starting the service.
+4. Seed the administrator account.
+
+There is no separate command to create the database.
+The application initializes and migrates the SQLite datastore every time it starts, so the first start creates it.
+On very rare occasions the operator must run a migration by hand; document that as its own how-to guide, not as a step in the normal workflow.
+
+### Administrators (`admin/`)
+
+Mostly how-to guides for tasks done inside the application.
+Explanation covers what the settings do and why.
 
 ### Coding agents (`agents/`)
 
@@ -99,6 +133,9 @@ content/
     tutorials/              "Your first turn" (later)
   gamemaster/
     how-to/                 Generators and game-running workflows
+    explanation/
+  operator/
+    how-to/
     explanation/
   admin/
     how-to/

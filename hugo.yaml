@@ -25,18 +25,21 @@ menu:
     - name: Game masters
       pageRef: /gamemaster
       weight: 20
+    - name: Operators
+      pageRef: /operator
+      weight: 30
     - name: Administrators
       pageRef: /admin
-      weight: 30
+      weight: 40
     - name: Agents
       pageRef: /agents
-      weight: 40
-    - name: Search
       weight: 50
+    - name: Search
+      weight: 60
       params:
         type: search
     - name: Theme
-      weight: 60
+      weight: 70
       params:
         type: theme-toggle
 

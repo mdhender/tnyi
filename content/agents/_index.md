@@ -1,7 +1,7 @@
 ---
 title: Agent reference
 linkTitle: Agents
-weight: 40
+weight: 50
 ---
 
 Terse reference for coding agents implementing T'Nyi: data, invariants, formulas, resolution order, edge cases.
