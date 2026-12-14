@@ -17,7 +17,8 @@ You need:
 - Ports 80 and 443 open to the droplet, in its cloud firewall and in `ufw` if you use it.
 - On your own machine: the T'Nyi source, Go, and Node.js with npm.
 
-The commands below use a droplet login of `you@droplet`; replace it with your own.
+The commands below use a droplet login of `you@droplet`.
+Replace it with your own.
 
 ## Steps
 
@@ -50,7 +51,8 @@ sudo tar xzf ~/tnyi.tar.gz -C /srv/tnyi
 sudo chown -R tnyi:tnyi /srv/tnyi/storage
 ```
 
-The application writes only to `storage/`; the binary and `public/` stay owned by `root`.
+The application writes only to `storage/`.
+The binary and `public/` stay owned by `root`.
 
 ### Set up the systemd service
 
@@ -188,4 +190,5 @@ This guide will gain a step for each one it needs.
 ## Next
 
 The game is running and the administrator can sign in.
-Hand over to the administrator, who carries on from inside the application; see the [administrator's handbook]({{< relref "/admin" >}}).
+Hand over to the administrator, who carries on from inside the application.
+See the [administrator's handbook]({{< relref "/admin" >}}).

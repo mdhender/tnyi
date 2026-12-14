@@ -18,7 +18,8 @@ The operator should send you the password by a different channel from the email 
 
 In your browser, go to `https://tnyi.pbbgaming.com/login`.
 
-If the browser warns that the connection is not secure, stop and tell the operator; do not enter your password.
+If the browser warns that the connection is not secure, stop and tell the operator.
+Do not enter your password.
 
 ### Sign in
 
@@ -41,7 +42,8 @@ If the sidebar has no **Administration** section, your account is not an adminis
 ## If you cannot sign in
 
 If the page says your email or password is wrong, check both with the operator.
-Email addresses are not case-sensitive; passwords are.
+Email addresses are not case-sensitive.
+Passwords are case-sensitive.
 
 After five failed attempts in a minute, the page says there have been too many login attempts.
 Wait a minute before you try again.

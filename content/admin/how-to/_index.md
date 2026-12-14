@@ -4,7 +4,8 @@ weight: 10
 ---
 
 These guides take you through the jobs an administrator does from inside T'Nyi, using its web interface.
-You need an administrator account; the operator creates the first one when setting up the game.
+You need an administrator account.
+The operator creates the first one when setting up the game.
 
 ## Getting started
 

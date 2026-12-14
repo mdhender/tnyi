@@ -1,4 +1,8 @@
+*~
+*.swp
+
+.DS_Store
+.hugo_build.lock
+
 /public/
 /resources/_gen/
-.hugo_build.lock
-.DS_Store
