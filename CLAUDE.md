@@ -142,9 +142,14 @@ Run from the repository root:
 
 ## Repository
 
-- The default branch is `main`.
 - The remote is `origin`, at `https://github.com/mdhender/tnyi`.
-  Push only when asked.
+- Commit directly to `main`.
+  Use no feature branches or pull requests.
+  History is the recovery mechanism.
+- Commit and push each task to `origin` as soon as it is complete and the build is clean (see "Hugo and Hextra").
+- Create GitHub labels as needed.
+- Do not create GitHub Actions workflows or other GitHub CI.
+  Run checks locally instead.
 - New source files (Go, scripts) start with:
 
   ```go
