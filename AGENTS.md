@@ -60,7 +60,7 @@ When a fact matters to several audiences, give it one home and link to it from t
 | Section       | Audience       | Covers                                                  | Mostly              | Sometimes            |
 | ------------- | -------------- | ------------------------------------------------------- | ------------------- | -------------------- |
 | `rulebook/`   | Players        | How the game works, entering orders, reading reports    | Explanation, how-to | Reference, tutorials |
-| `gamemaster/` | Game masters   | Generators (galaxies, starting positions) and running a game: setup, turns, fixing mistakes | How-to | Explanation |
+| `gamemaster/` | Game masters   | Generators (worlds, starting positions) and running a game: setup, turns, fixing mistakes | How-to | Explanation |
 | `operator/`   | Operators      | Installing, configuring, upgrading, backing up, troubleshooting the server | How-to | Explanation |
 | `admin/`      | Administrators | Managing the application through its web interface      | How-to              | Explanation          |
 | `agents/`     | Coding agents  | The authoritative rules, for implementing               | Reference only      | (none)               |

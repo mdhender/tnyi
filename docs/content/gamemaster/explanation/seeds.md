@@ -4,7 +4,7 @@ linkTitle: Seeds
 weight: 10
 ---
 
-Every random result in T'Nyi, from where a star lands to how a battle goes, comes from a [PRNG]({{< relref "/rulebook/reference/glossary#prng" >}}) started from a seed.
+Every random result in T'Nyi, from the shape of the map to how a battle goes, comes from a [PRNG]({{< relref "/rulebook/reference/glossary#prng" >}}) started from a seed.
 The same seed and the same inputs always give the same result.
 The rules are in the agent reference's [PRNG]({{< relref "/agents/prng" >}}) page.
 
@@ -15,7 +15,7 @@ Start it from the same seed and it produces the same numbers again.
 
 That makes the game checkable.
 If a player questions a turn, you can run it again from the same state, orders, and master seed and get exactly the same report.
-If a generator builds a galaxy you like, the same version of that generator and its seed let you build that galaxy again.
+If a generator builds a world you like, the same version of that generator and its seed let you build that world again.
 
 The guarantee holds within one version of the engine or generator.
 A new version may give a different result for the same seed and inputs, and its version number tells you when it does.
@@ -23,7 +23,7 @@ A new version may give a different result for the same seed and inputs, and its 
 ## One seed for building, another for playing
 
 The generators and the engine take separate seeds.
-You might build the galaxy and starting positions with one seed, then play the game from a different [master seed]({{< relref "/rulebook/reference/glossary#master-seed" >}}).
+You might build the world and starting positions with one seed, then play the game from a different [master seed]({{< relref "/rulebook/reference/glossary#master-seed" >}}).
 The choice is yours: whoever runs a generator or a game sets its seed.
 
 The master seed is stored with the game, and you can change it during the game.
