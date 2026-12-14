@@ -2,6 +2,8 @@
 *.swp
 
 .DS_Store
+/.idea
+/tmp
 
 # Amp orb scratch files and generated portal links
 .amp/in/
