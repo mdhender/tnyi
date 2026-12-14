@@ -9,10 +9,16 @@ It is the primary store for a world model: what a [generator]({{< relref "genera
 - A world model file is one JSON object, in valid UTF-8.
 - A field that is not required may be left out.
 - A field left out has the meaning the [world model]({{< relref "world-model" >}}) gives an unset value.
+- These rules apply to every file, whether a generator wrote it or a game master wrote it by hand.
 
-{{< callout type="warning" >}}
-Open question: what does a reader do with a field it does not recognize?
-{{< /callout >}}
+## Rejection
+
+A reader rejects the entire file, and loads none of it, when:
+
+- the file is not valid UTF-8 or not valid JSON.
+- an object has a field this page does not list for it.
+- a required field is missing.
+- a coordinate appears in more than one hex object.
 
 ## Top level
 
@@ -59,7 +65,7 @@ Open question: what does a reader do with a field it does not recognize?
 
 - The s coordinate is not stored.
   It is −q − r (see [Map]({{< relref "map#grid" >}})).
-- A coordinate in more than one hex object is an error (see [Regions]({{< relref "world-model#regions" >}})).
+- A coordinate in more than one hex object is rejected (see [Rejection](#rejection)).
 
 ## Edge
 
@@ -87,11 +93,6 @@ Open question: what does a reader do with a field it does not recognize?
 | ----------- | ----- | -------- |
 | `name`      | The location's name, a string | Yes |
 | `locations` | A list of location objects: the location's sub-locations | No |
-
-## Control
-
-- The layout has no field for controlled-by.
-  A world generator never sets it (see [Control]({{< relref "world-model#control" >}})).
 
 ## Example
 

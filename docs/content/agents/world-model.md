@@ -65,7 +65,6 @@ Example:
 
 - A hex is identified by its coordinates, `(q,r)`.
 - A hex has the attributes terrain, biome, and land cover (see [Map]({{< relref "map#hexes" >}})).
-- A hex has the attribute controlled-by (see [Control](#control)).
 - A hex may have edges and exits.
 - A hex may contain [locations]({{< relref "map#locations" >}}).
   Cities, settlements, and other locations are given this way.
@@ -159,7 +158,6 @@ Open question: what are a gate's fields, and how does moving through one work?
 ## Locations
 
 - A location has a name.
-- A location has the attribute controlled-by (see [Control](#control)).
 - A location may contain sub-locations.
 
 {{< callout type="warning" >}}
@@ -168,33 +166,7 @@ Open question: what other properties does a location have?
 
 ## Control
 
-- Hexes and locations have the attribute controlled-by.
-- Its value is a polity or `uncontrolled`.
-  A polity's own controller (an account, a game master, or a steward) is set on the polity, not here.
-- A hex inherits controlled-by from its region, like terrain.
-- A hex with no controlled-by after inheritance is `uncontrolled`.
-  The root region need not set it.
-- A hex or region may set `uncontrolled` to override a polity inherited from a region above it.
-- A location inherits controlled-by from its parent location.
-  A location not inside another location inherits it from its hex.
-- A world generator never sets controlled-by.
-  It has no knowledge of players or polities.
-  In its output, every hex and location is `uncontrolled`.
-
-{{< callout type="warning" >}}
-Open question: does controlled-by belong in the world model, or is it set only after the world model is loaded, for example from the starting positions generator?
-The example below sets it, which no world generator can do.
-{{< /callout >}}
-
-Example:
-
-| Item                         | Sets controlled-by | Controlled-by |
-| ---------------------------- | ------------------ | ------------- |
-| Region R                     | Polity A           | Polity A |
-| Hex `(1,0)` in R             | (nothing)          | Polity A |
-| Hex `(2,0)` in R             | `uncontrolled`     | `uncontrolled` |
-| City C in `(2,0)`            | (nothing)          | `uncontrolled` |
-| Inn I in C                   | Polity B           | Polity B |
+- The world model does not hold controlled-by (see [Map]({{< relref "map#control" >}})).
 
 ## Example: an island
 
@@ -202,26 +174,24 @@ A world of seven hexes: one hex of land, defined in sub-region Olly, ringed by t
 The hex of land holds a city, The City, and an inn, The Inn, inside it.
 The names and values are examples, not values for every game.
 
-| Region    | Parent    | Terrain         | Biome               | Land cover  | Controlled-by |
-| --------- | --------- | --------------- | ------------------- | ----------- | ------------- |
-| The World | (root)    | Coastal shallows | Temperate coastal  | Ocean water |               |
-| Olly      | The World | Plains          | Temperate grassland | Grassland   |               |
+| Region    | Parent    | Terrain         | Biome               | Land cover  |
+| --------- | --------- | --------------- | ------------------- | ----------- |
+| The World | (root)    | Coastal shallows | Temperate coastal  | Ocean water |
+| Olly      | The World | Plains          | Temperate grassland | Grassland   |
 
-| Hex       | Defined in | Terrain          | Biome               | Land cover  | Controlled-by  |
-| --------- | ---------- | ---------------- | ------------------- | ----------- | -------------- |
-| `(0,0)`   | Olly       | Plains           | Temperate grassland | Grassland   | `uncontrolled` |
-| `(1,-1)`  | The World  | Coastal shallows | Temperate coastal   | Ocean water | `uncontrolled` |
-| `(1,0)`   | The World  | Coastal shallows | Temperate coastal   | Ocean water | `uncontrolled` |
-| `(0,1)`   | The World  | Coastal shallows | Temperate coastal   | Ocean water | `uncontrolled` |
-| `(-1,1)`  | The World  | Coastal shallows | Temperate coastal   | Ocean water | `uncontrolled` |
-| `(-1,0)`  | The World  | Coastal shallows | Temperate coastal   | Ocean water | `uncontrolled` |
-| `(0,-1)`  | The World  | Coastal shallows | Temperate coastal   | Ocean water | `uncontrolled` |
+| Hex       | Defined in | Terrain          | Biome               | Land cover  |
+| --------- | ---------- | ---------------- | ------------------- | ----------- |
+| `(0,0)`   | Olly       | Plains           | Temperate grassland | Grassland   |
+| `(1,-1)`  | The World  | Coastal shallows | Temperate coastal   | Ocean water |
+| `(1,0)`   | The World  | Coastal shallows | Temperate coastal   | Ocean water |
+| `(0,1)`   | The World  | Coastal shallows | Temperate coastal   | Ocean water |
+| `(-1,1)`  | The World  | Coastal shallows | Temperate coastal   | Ocean water |
+| `(-1,0)`  | The World  | Coastal shallows | Temperate coastal   | Ocean water |
+| `(0,-1)`  | The World  | Coastal shallows | Temperate coastal   | Ocean water |
 
-| Location | In hex  | Parent | Controlled-by  |
-| -------- | ------- | ------ | -------------- |
-| The City | `(0,0)` | (none) | `uncontrolled` |
-| The Inn  | `(0,0)` | The City | `uncontrolled` |
+| Location | In hex  | Parent |
+| -------- | ------- | ------ |
+| The City | `(0,0)` | (none) |
+| The Inn  | `(0,0)` | The City |
 
-- No region, hex, or location sets controlled-by, so all are `uncontrolled`.
-- The Inn inherits controlled-by from The City, which inherits it from `(0,0)`.
 - Every other coordinate is a hole.

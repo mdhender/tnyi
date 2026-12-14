@@ -49,6 +49,31 @@ The full lists of terrains, biomes, and land covers wait on the rules for moveme
 Open question: how are locations and containers modelled?
 {{< /callout >}}
 
+## Control
+
+- Hexes and locations have the attribute controlled-by.
+- Its value is a polity or `uncontrolled`.
+  A polity's own controller (an account, a game master, or a steward) is set on the polity, not here.
+- A hex whose controlled-by is not set is `uncontrolled`.
+- A location inherits controlled-by from its parent location.
+  A location not inside another location inherits it from its hex.
+- A location may set its own controlled-by.
+- The [world model]({{< relref "world-model" >}}) does not hold controlled-by.
+
+Example:
+
+| Item              | Sets controlled-by | Controlled-by |
+| ----------------- | ------------------ | ------------- |
+| Hex `(2,0)`       | (nothing)          | `uncontrolled` |
+| City C in `(2,0)` | (nothing)          | `uncontrolled` |
+| Inn I in C        | Polity B           | Polity B |
+
+{{< callout type="warning" >}}
+Open question: what sets controlled-by on hexes and locations once a world model is loaded?
+When controlled-by was in the world model, a hex inherited it from its region.
+Do regions still exist after loading, and does a hex still inherit controlled-by from one?
+{{< /callout >}}
+
 ## Coordinates
 
 - A hex is displayed as `(q,r)`.
