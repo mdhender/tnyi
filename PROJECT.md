@@ -50,7 +50,7 @@ The framework is in beta, so check each step against its installed docs (`~/go/p
    The default app listens on `http://127.0.0.1:8000`.
 8. **Add authentication and the interface.**
    The default app has no `/login` or Administration section.
-   Follow esv1's screens and labels, and copy `TAILWIND_LICENSE.md` with the first Catalyst components.
+   Follow [sidereal](https://github.com/mdhender/sidereal)'s screens and labels, and copy its `TAILWIND_LICENSE.md` with the first Catalyst components.
    The files copied from `~/Software/tailwind` into the app's components fall under Tailwind's licence, not MIT.
    Give them a header that says so when they are copied.
 9. **Update the operator guide** (`docs/content/operator/how-to/set-up-a-new-game.md`) for the new build: Hugo on the build machine, the build order, `public/docs/` in the tarball, and the Caddy configuration.

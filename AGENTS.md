@@ -26,7 +26,7 @@ Guidance for coding agents working in this repository.
 The application uses Laravel for Go (module `go.laravel.com`, not the PHP framework) with a SQLite datastore.
 Its web interface is built with Inertia, React, the Tailwind Catalyst UI kit, and other Tailwind Plus components.
 
-- `~/Software/mdhender/ec/esv1` is a Laravel for Go application with the same interface stack.
+- [sidereal](https://github.com/mdhender/sidereal) is a Laravel for Go application with the same interface stack.
   Read it for framework conventions, and follow its screens and labels (such as signing in at `/login` and the sidebar's **Administration** section) unless the project owner says otherwise.
   It is a different game: never take rules or terms from it.
 - The stack is an implementation detail.
