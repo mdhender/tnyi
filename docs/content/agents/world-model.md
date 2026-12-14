@@ -30,11 +30,11 @@ The world model is not yet fully defined.
 - The world model has exactly one root region.
 - A region may contain sub-regions.
   Regions form a tree of any depth.
-- Every hex is defined in a region of the tree.
+- Every hex is defined in exactly one region of the tree.
+  A hex defined in more than one region is an error.
 - A region is the set of hexes defined in it and in all of its descendants.
 - A hex in a region is also in every ancestor of that region.
 - A region may set values for hex attributes.
-- A hex defined in two regions, neither of which is an ancestor of the other, is an error.
 
 ## Attribute values
 
@@ -58,15 +58,11 @@ Example:
 | `(3,0)`  | T          | (nothing)       | Valleys | Tundra | Grassland  |
 | `(4,0)`  | (none)     |                 | A hole  |        |            |
 
-{{< callout type="warning" >}}
-Open question: when a hex is defined in a region and again in one of its descendants, how do the two definitions combine?
-One reading: search the descendant's definition, then its region, then each ancestor's definition of the hex and the ancestor itself, up to the root.
-{{< /callout >}}
-
 ## Hexes
 
 - A hex is identified by its coordinates, `(q,r)`.
 - A hex has the attributes terrain, biome, and land cover (see [Map]({{< relref "map#hexes" >}})).
+- A hex has the attribute controlled-by: the actor that controls it.
 - A hex may have edges and exits.
 - A hex may contain [locations]({{< relref "map#locations" >}}).
   Cities, settlements, and other locations are given this way.
@@ -75,49 +71,65 @@ One reading: search the descendant's definition, then its region, then each ance
 
 - A hole is a coordinate with no defined hex.
 - A hole is not part of any region, and does not inherit attributes.
-- The engine prevents movement into a hole.
+- Movement into a hole is not possible (see [Movement]({{< relref "movement#cost" >}})).
 
 ## Edges
 
-- An edge is the border between two hexes.
+- An edge is a hex's side of the border with a neighbouring hex.
 - Edges are optional.
-- An edge describes a feature on that border, such as a river.
+- A hex gives an edge as a direction and a list of tags.
+- A tag is short text that names a feature of the hex on that side, such as `canyons`, `river`, or `cliffs`.
+- Edges are directional.
+  The hexes on either side of a border each give their own edge, and their tags are not combined.
+  For example, `(0,0)` may tag its E edge `river` while `(1,0)` tags its W edge `cliffs`.
 - Edges are for software that renders a map of the world.
   The engine does not use them directly.
 
+| Field     | Value |
+| --------- | ----- |
+| Direction | One of the six [directions]({{< relref "map#directions" >}}) |
+| Tags      | A list of short text tags |
+
 {{< callout type="warning" >}}
-Open questions:
-How is an edge identified: by a hex and a direction?
-What features can an edge have?
+Open question: what is the full list of tags?
 {{< /callout >}}
 
 ## Exits
 
 - An exit sets the cost to move from a hex to its neighbour.
 - Exits are optional.
-- Without an exit, the engine calculates the cost under its own movement rules.
+- Without an exit, the engine calculates the cost under its own [movement]({{< relref "movement" >}}) rules.
 - An exit overrides the engine's cost for its direction and mode of travel.
 
 | Field          | Value |
 | -------------- | ----- |
 | Direction      | One of the six [directions]({{< relref "map#directions" >}}) |
-| Mode of travel | How the move is made, such as flight |
+| Mode of travel | One of the [modes of travel]({{< relref "movement#modes-of-travel" >}}) |
 | Cost           | The cost of the move |
 
 Example: `direction: NE, mode: flight, cost: 15`.
 
 {{< callout type="warning" >}}
 Open questions:
-What are the modes of travel, and what unit is cost in?
 Can an exit make a move impossible?
 Is an exit toward a hole an error?
-The engine's movement rules are not yet defined.
 {{< /callout >}}
 
 ## Locations
 
 - A location has a name.
+- A location has the attribute controlled-by: the actor that controls it.
+- A location may contain sub-locations.
 
 {{< callout type="warning" >}}
 Open question: what other properties does a location have?
+{{< /callout >}}
+
+## Control
+
+{{< callout type="warning" >}}
+Open questions about controlled-by, for hexes and locations:
+Is the controller an actor or a polity?
+Can it be empty, for a hex or location that no one controls?
+Does a hex inherit it from its region, like terrain?
 {{< /callout >}}

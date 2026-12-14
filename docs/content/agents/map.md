@@ -38,6 +38,7 @@ The full lists of terrains, biomes, and land covers wait on the rules for moveme
 
 - A location is a place in a hex.
 - A location has a name.
+- A location may contain sub-locations.
 - Every location is a container.
 - Cities and settlements are kinds of location.
 - Entities can enter, leave, attack, defend, and control a city.

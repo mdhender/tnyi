@@ -35,14 +35,14 @@ See [Map]({{< relref "/agents/map#locations" >}}) in the agent reference.
 
 ## Edge
 
-The border between two [hexes](#hex), and any feature on it, such as a river.
+One [hex](#hex)'s side of the border with a neighbouring hex, with tags that name its features, such as `river`.
 Edges are for drawing maps.
 The engine does not use them directly.
 See [World model]({{< relref "/agents/world-model#edges" >}}) in the agent reference.
 
 ## Exit
 
-The cost to move from a [hex](#hex) to its neighbour in one direction, by one mode of travel.
+The cost to move from a [hex](#hex) to its neighbour in one direction, by one [mode of travel](#mode-of-travel).
 An exit overrides the cost the engine would otherwise calculate.
 See [World model]({{< relref "/agents/world-model#exits" >}}) in the agent reference.
 
@@ -66,6 +66,7 @@ See [Map]({{< relref "/agents/map#hexes" >}}) in the agent reference.
 
 A place in a [hex](#hex), such as a [city](#city) or a [settlement](#settlement).
 Every location is a [container](#container).
+A location may contain sub-locations.
 See [Map]({{< relref "/agents/map#locations" >}}) in the agent reference.
 
 ## Master seed
@@ -74,6 +75,11 @@ The [seed](#seed) the game uses to resolve turns.
 The game master sets it, can change it from one turn to the next, and players never see it.
 It need not match the seeds used to build the world.
 See [PRNG]({{< relref "/agents/prng#seeds" >}}) in the agent reference.
+
+## Mode of travel
+
+How a move between [hexes](#hex) is made: walk, ride, wagon, sail, or flight.
+See [Movement]({{< relref "/agents/movement#modes-of-travel" >}}) in the agent reference.
 
 ## Open turn
 
