@@ -38,6 +38,11 @@ menu:
       weight: 60
       params:
         type: search
+    - name: GitHub
+      url: https://github.com/mdhender/tnyi
+      weight: 65
+      params:
+        icon: github
     - name: Theme
       weight: 70
       params:
