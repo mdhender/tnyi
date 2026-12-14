@@ -62,7 +62,7 @@ Example:
 
 - A hex is identified by its coordinates, `(q,r)`.
 - A hex has the attributes terrain, biome, and land cover (see [Map]({{< relref "map#hexes" >}})).
-- A hex has the attribute controlled-by: the actor that controls it.
+- A hex has the attribute controlled-by (see [Control](#control)).
 - A hex may have edges and exits.
 - A hex may contain [locations]({{< relref "map#locations" >}}).
   Cities, settlements, and other locations are given this way.
@@ -97,28 +97,65 @@ Open question: what is the full list of tags?
 ## Exits
 
 - An exit sets the cost to move from a hex to its neighbour.
+- A link to a hex that is not a neighbour, or directly to a location, is a [gate](#gates), not an exit.
 - Exits are optional.
 - Without an exit, the engine calculates the cost under its own [movement]({{< relref "movement" >}}) rules.
 - An exit overrides the engine's cost for its direction and mode of travel.
+- An exit gives only the values its author wants to override.
+  A field it leaves out keeps the engine's value.
+- An exit with `impassable` true makes the move impossible by its mode of travel, and needs no cost.
+  A very high cost also makes the move impossible in practice.
+- A cost that is not given (null) means the engine calculates the cost.
+  A cost of 0 is a cost.
+- An exit with `hidden` true is one that actors cannot see exists.
+- An exit toward a hole is valid.
+  The engine's movement rules still prevent the move.
 
-| Field          | Value |
-| -------------- | ----- |
-| Direction      | One of the six [directions]({{< relref "map#directions" >}}) |
-| Mode of travel | One of the [modes of travel]({{< relref "movement#modes-of-travel" >}}) |
-| Cost           | The cost of the move |
+| Field          | Value | Required |
+| -------------- | ----- | -------- |
+| Direction      | One of the six [directions]({{< relref "map#directions" >}}) | Yes |
+| Mode of travel | One of the [modes of travel]({{< relref "movement#modes-of-travel" >}}) | Yes |
+| Cost           | The cost of the move, or null | No |
+| Impassable     | True or false | No |
+| Hidden         | True or false | No |
 
-Example: `direction: NE, mode: flight, cost: 15`.
+Examples: `direction: NE, mode: flight, cost: 15`, and `direction: W, mode: wagon, impassable: true`.
+
+`hidden` will become a structure that defines what an actor needs to see the exit.
+
+Example: a safe passage through reefs.
+Hex W is water, and its NE neighbour, hex L, is land.
+W gives these exits for NE:
+
+| Direction | Mode of travel | Impassable | Hidden |
+| --------- | -------------- | ---------- | ------ |
+| NE | sail   |      | `sailing-5` |
+| NE | walk   | true |   |
+| NE | ride   | true |   |
+| NE | wagon  | true |   |
+| NE | flight | true |   |
+
+`sailing-5` is the planned structure's form: what an actor needs to see the exit.
 
 {{< callout type="warning" >}}
 Open questions:
-Can an exit make a move impossible?
-Is an exit toward a hole an error?
+What does an actor that cannot see a hidden exit get when it moves that way: the engine's cost, or no move?
+What is the form of the structure that replaces `hidden`?
+{{< /callout >}}
+
+## Gates
+
+- A gate leads from a hex to a hex that is not its neighbour, or directly to a location.
+- A gate is not an exit.
+
+{{< callout type="warning" >}}
+Open question: what are a gate's fields, and how does moving through one work?
 {{< /callout >}}
 
 ## Locations
 
 - A location has a name.
-- A location has the attribute controlled-by: the actor that controls it.
+- A location has the attribute controlled-by (see [Control](#control)).
 - A location may contain sub-locations.
 
 {{< callout type="warning" >}}
@@ -127,9 +164,22 @@ Open question: what other properties does a location have?
 
 ## Control
 
-{{< callout type="warning" >}}
-Open questions about controlled-by, for hexes and locations:
-Is the controller an actor or a polity?
-Can it be empty, for a hex or location that no one controls?
-Does a hex inherit it from its region, like terrain?
-{{< /callout >}}
+- Hexes and locations have the attribute controlled-by.
+- Its value is a polity or `uncontrolled`.
+  A polity's own controller (an account, a game master, or a steward) is set on the polity, not here.
+- A hex inherits controlled-by from its region, like terrain.
+- A hex with no controlled-by after inheritance is `uncontrolled`.
+  The root region need not set it.
+- A hex or region may set `uncontrolled` to override a polity inherited from a region above it.
+- A location inherits controlled-by from its parent location.
+  A location not inside another location inherits it from its hex.
+
+Example:
+
+| Item                         | Sets controlled-by | Controlled-by |
+| ---------------------------- | ------------------ | ------------- |
+| Region R                     | Polity A           | Polity A |
+| Hex `(1,0)` in R             | (nothing)          | Polity A |
+| Hex `(2,0)` in R             | `uncontrolled`     | `uncontrolled` |
+| City C in `(2,0)`            | (nothing)          | `uncontrolled` |
+| Inn I in C                   | Polity B           | Polity B |

@@ -43,8 +43,14 @@ See [World model]({{< relref "/agents/world-model#edges" >}}) in the agent refer
 ## Exit
 
 The cost to move from a [hex](#hex) to its neighbour in one direction, by one [mode of travel](#mode-of-travel).
-An exit overrides the cost the engine would otherwise calculate.
+An exit overrides the cost the engine would otherwise calculate, and can make the move impassable or hide it.
 See [World model]({{< relref "/agents/world-model#exits" >}}) in the agent reference.
+
+## Gate
+
+A link from a [hex](#hex) to a hex that is not its neighbour, or directly to a [location](#location).
+A gate is not an [exit](#exit).
+See [World model]({{< relref "/agents/world-model#gates" >}}) in the agent reference.
 
 ## Hex
 
