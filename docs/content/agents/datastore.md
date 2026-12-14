@@ -7,8 +7,8 @@ Rules for how the datastore keeps the game's state across turns.
 For why the rules are this way, see [How the game keeps its history]({{< relref "/gamemaster/explanation/temporal-data" >}}).
 
 {{< callout type="warning" >}}
-Open question: is this design settled?
-The game master explanation calls it proposed.
+This design is not settled.
+It waits on the workflows and rules that use it: setup, the turn cycle, corrections by the game master, and which records are fact.
 {{< /callout >}}
 
 ## Turns

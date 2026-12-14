@@ -1,0 +1,81 @@
+---
+title: Map
+weight: 30
+---
+
+Rules for the map: its grid, coordinates, directions, hexes, and locations.
+
+## Grid
+
+- The map is a hex grid of pointy-top hexes in horizontal rows: the `OddR` layout of `github.com/maloquacious/hexg`.
+- A hex's position is its cube coordinates (q, r, s), with q + r + s = 0.
+- The origin, (0, 0, 0), is the centre of the map.
+- The first [city](#locations) on the map is at the origin.
+- The map's size may change.
+  The origin does not.
+
+## Hexes
+
+A hex's attributes include:
+
+| Attribute  | Describes                        | Examples |
+| ---------- | -------------------------------- | -------- |
+| Terrain    | The shape of the land            | Plains, hills, mountains, valleys, plateaus |
+| Biome      | The ecosystem and climate        | Temperate forest, savanna, tundra, desert |
+| Land cover | What is actually there           | Forest, grassland, farmland, bare rock, settlements |
+
+- A hex's land cover may change during the game.
+  For example, farmland may become settlements.
+
+{{< callout type="warning" >}}
+Open questions:
+Does a hex have exactly one terrain, one biome, and one land cover?
+What other attributes does a hex have?
+The full lists of terrains, biomes, and land covers wait on the rules for movement.
+{{< /callout >}}
+
+## Locations
+
+- A location is a place in a hex.
+- Every location is a container.
+- Cities and settlements are kinds of location.
+- Entities can enter, leave, attack, defend, and control a city.
+- A city can contain other things in the game, such as an inn or actors.
+
+{{< callout type="warning" >}}
+Open question: how are locations and containers modelled?
+{{< /callout >}}
+
+## Coordinates
+
+- A hex is displayed as `(q,r)`.
+  The s coordinate is not displayed.
+- Example: the hex east of the origin is `(1,0)`, and the hex north-east of it is `(1,-1)`.
+
+## Directions
+
+The six directions, clockwise from NE:
+
+| Direction | Vector (q, r, s) | `hexg` direction index |
+| --------- | ---------------- | ---------------------- |
+| NE        | (+1, −1, 0)      | 1 |
+| E         | (+1, 0, −1)      | 0 |
+| SE        | (0, +1, −1)      | 5 |
+| SW        | (−1, +1, 0)      | 4 |
+| W         | (−1, 0, +1)      | 3 |
+| NW        | (0, −1, +1)      | 2 |
+
+- The abbreviations in the table are the normal form.
+- Input accepts the forms below, ignoring case, and normalizes each to its abbreviation.
+
+| Direction | Accepted forms |
+| --------- | -------------- |
+| NE        | `ne`, `northeast`, `north-east` |
+| E         | `e`, `east` |
+| SE        | `se`, `southeast`, `south-east` |
+| SW        | `sw`, `southwest`, `south-west` |
+| W         | `w`, `west` |
+| NW        | `nw`, `northwest`, `north-west` |
+
+- `N`, `S`, `north`, and `south` are not directions.
+  `hexg.ParseBearing` accepts `N` and `S`, so input is checked against the table above, not against `ParseBearing` alone.

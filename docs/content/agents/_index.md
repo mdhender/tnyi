@@ -11,6 +11,10 @@ The rulebook explains them for players and links back here.
 The [PRNG]({{< relref "prng" >}}) page sets the rules for random numbers: determinism, seeds, and the paths that draws come from.
 The [Datastore]({{< relref "datastore" >}}) page sets the rules for how the game's state is kept across turns: dated rows, the as-of read, and writing, discarding and releasing a turn.
 
+The [Map]({{< relref "map" >}}) page sets the grid, coordinates, directions, hexes, and locations.
+The [Generators]({{< relref "generators" >}}) page sets what generators produce and how their output reaches the game.
+The [Polities]({{< relref "polities" >}}) page sets who controls a polity and what happens when an account loses one.
+
 {{< callout type="warning" >}}
 This reference is still being written.
 {{< /callout >}}
