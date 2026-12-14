@@ -1,4 +1,4 @@
-# CLAUDE.md
+# AGENTS.md
 
 Guidance for coding agents working in this repository.
 
@@ -12,6 +12,7 @@ Guidance for coding agents working in this repository.
   `docs/go.mod` (`module docs`) is the Hugo module file, so Hextra is a Hugo module, not a Git submodule or a copied theme.
   Because `docs/` has its own `go.mod`, the application's root module excludes it without an `ignore` directive.
 - The application will live at the repository root, beside `docs/`.
+  `PROJECT.md` outlines how to add it.
 - The game is served at `https://tnyi.pbbgaming.com`, and the documentation at `https://tnyi.pbbgaming.com/docs/`.
   Caddy, on the same droplet, serves both.
   Use these addresses in examples.
