@@ -189,6 +189,7 @@ Example:
 ## Example: an island
 
 A world of seven hexes: one hex of land, defined in sub-region Olly, ringed by the six hexes of coastal waters around it, defined in the root region.
+The hex of land holds a city, The City, and an inn, The Inn, inside it.
 The names and values are examples, not values for every game.
 
 | Region    | Parent    | Terrain         | Biome               | Land cover  | Controlled-by |
@@ -209,6 +210,8 @@ The names and values are examples, not values for every game.
 | Location | In hex  | Parent | Controlled-by  |
 | -------- | ------- | ------ | -------------- |
 | The City | `(0,0)` | (none) | `uncontrolled` |
+| The Inn  | `(0,0)` | The City | `uncontrolled` |
 
 - No region, hex, or location sets controlled-by, so all are `uncontrolled`.
+- The Inn inherits controlled-by from The City, which inherits it from `(0,0)`.
 - Every other coordinate is a hole.
