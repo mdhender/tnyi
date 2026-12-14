@@ -13,6 +13,7 @@ The [Datastore]({{< relref "datastore" >}}) page sets the rules for how the game
 
 The [Map]({{< relref "map" >}}) page sets the grid, coordinates, directions, hexes, and locations.
 The [Generators]({{< relref "generators" >}}) page sets what generators produce and how their output reaches the game.
+The [World model]({{< relref "world-model" >}}) page sets the structure of every generator's output: metadata, regions, hexes, edges, exits, and locations.
 The [Polities]({{< relref "polities" >}}) page sets who controls a polity and what happens when an account loses one.
 
 {{< callout type="warning" >}}

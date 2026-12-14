@@ -33,10 +33,29 @@ A thing in the game that can hold other things.
 Every [location](#location) is a container.
 See [Map]({{< relref "/agents/map#locations" >}}) in the agent reference.
 
+## Edge
+
+The border between two [hexes](#hex), and any feature on it, such as a river.
+Edges are for drawing maps.
+The engine does not use them directly.
+See [World model]({{< relref "/agents/world-model#edges" >}}) in the agent reference.
+
+## Exit
+
+The cost to move from a [hex](#hex) to its neighbour in one direction, by one mode of travel.
+An exit overrides the cost the engine would otherwise calculate.
+See [World model]({{< relref "/agents/world-model#exits" >}}) in the agent reference.
+
 ## Hex
 
 One cell of the map's hexagonal grid.
 See [Map]({{< relref "/agents/map" >}}) in the agent reference.
+
+## Hole
+
+A coordinate in the map with no [hex](#hex) defined.
+Nothing can move into a hole.
+See [World model]({{< relref "/agents/world-model#holes" >}}) in the agent reference.
 
 ## Land cover
 
@@ -75,6 +94,13 @@ Pseudo-random number generator.
 It produces numbers that look random but are fixed by its [seed](#seed), so under one version of the game, the same seed and the same orders always give the same turn.
 See [PRNG]({{< relref "/agents/prng" >}}) in the agent reference.
 
+## Region
+
+A group of [hexes](#hex) that share attribute values, such as a terrain.
+A region may contain sub-regions, which override its values.
+Every [world model](#world-model) has one root region.
+See [World model]({{< relref "/agents/world-model#regions" >}}) in the agent reference.
+
 ## Released turn
 
 A turn whose results the game master has released to the players.
@@ -105,3 +131,8 @@ See [How the game keeps its history]({{< relref "/gamemaster/explanation/tempora
 
 The shape of a [hex](#hex)'s land, such as plains, hills, mountains, valleys, or plateaus.
 See [Map]({{< relref "/agents/map#hexes" >}}) in the agent reference.
+
+## World model
+
+The output of every generator: metadata, [regions](#region), and [hexes](#hex).
+See [World model]({{< relref "/agents/world-model" >}}) in the agent reference.

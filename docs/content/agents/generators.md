@@ -14,18 +14,13 @@ Random draws in a generator follow the [PRNG]({{< relref "prng#generators" >}}) 
 
 ## Output
 
-- A generator's output is a model that holds metadata and world data.
-- Every generator's output conforms to the same model, whatever its inputs.
-- The model is independent of the generator that writes it, and of how it is stored (for example, JSON or SQLite tables).
-- A model a generator writes is the same as one a game master could write by hand.
-- The model requires a seed.
-- Loading a model into the datastore is a separate step from generating it.
+- A generator's output is a [world model]({{< relref "world-model" >}}), which holds metadata and world data.
+- Every generator's output conforms to the same world model, whatever its inputs.
+- The world model is independent of the generator that writes it, and of how it is stored (for example, JSON or SQLite tables).
+- A world model a generator writes is the same as one a game master could write by hand.
+- The world model's metadata holds the generator's seed.
+- Loading a world model into the datastore is a separate step from generating it.
 - Starting positions come from their own generator, in a workflow separate from generating the world.
-
-{{< callout type="warning" >}}
-Open question: what does the model contain?
-It is not yet defined.
-{{< /callout >}}
 
 ## In the application
 
@@ -41,7 +36,7 @@ See [Datastore]({{< relref "datastore" >}}).
 
 | Generator | Inputs | Output |
 | --------- | ------ | ------ |
-| First world generator | A seed, and a file of valid UTF-8 text that describes the world | A model |
+| First world generator | A seed, and a file of valid UTF-8 text that describes the world | A world model |
 
 - Other world generators may take other inputs, or build the world procedurally.
 
