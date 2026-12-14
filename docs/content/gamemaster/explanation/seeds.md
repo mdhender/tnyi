@@ -15,10 +15,10 @@ Start it from the same seed and it produces the same numbers again.
 
 That makes the game checkable.
 If a player questions a turn, you can run it again from the same state, orders, and master seed and get exactly the same report.
-If a generator builds a galaxy you like, its seed lets you build that galaxy again.
+If a generator builds a galaxy you like, the same version of that generator and its seed let you build that galaxy again.
 
-The guarantee holds within one version of the engine.
-A new engine version may resolve the same turn differently, and its version number tells you when it does.
+The guarantee holds within one version of the engine or generator.
+A new version may give a different result for the same seed and inputs, and its version number tells you when it does.
 
 ## One seed for building, another for playing
 
@@ -27,14 +27,14 @@ You might build the galaxy and starting positions with one seed, then play the g
 The choice is yours: whoever runs a generator or a game sets its seed.
 
 Each generator takes its own seed, and some can borrow the seed another generator used.
-Whatever seed a generator uses, it records a copy in the metadata of what it produces.
-That record stays with the output, so you can see later which seed built it, and replace one generator's output with another's.
+Whatever seed a generator uses, it records a copy, with its own version number, in the metadata of what it produces.
+That record stays with the output, so you can see later which seed and version built it, and replace one generator's output with another's.
 
 ## Where random draws come from
 
-Random draws are grouped into paths.
-Each path is a named stream of numbers derived from the seed, and drawing from one path never changes another.
-So a change to how one part of a turn uses random numbers leaves the other parts' results alone.
+Random draws come from paths.
+Each path is a stream of numbers derived from the seed, and drawing from one path never changes another.
+Where a rule splits its draws into separate paths, as combat may, the rule says so.
 
 ## Keep seeds secret
 
@@ -44,5 +44,6 @@ A player who knew the master seed could work out the result of a turn before sub
 ## Writing seeds down
 
 A seed is a single 64-bit number, usually written in hexadecimal with a `0x` prefix, such as `0x3c6ef372fe94f82b`.
+It can't be zero.
 Keep it in that form, as text.
 Some tools convert long numbers to a less precise format and silently change them.
