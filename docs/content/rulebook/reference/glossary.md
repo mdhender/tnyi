@@ -108,7 +108,7 @@ See [PRNG]({{< relref "/agents/prng" >}}) in the agent reference.
 
 ## Region
 
-A group of [hexes](#hex) that share attribute values, such as a terrain.
+A named group of [hexes](#hex) that share attribute values, such as a terrain.
 A region may contain sub-regions, which override its values.
 Every [world model](#world-model) has one root region.
 See [World model]({{< relref "/agents/world-model#regions" >}}) in the agent reference.

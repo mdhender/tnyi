@@ -28,6 +28,7 @@ The world model is not yet fully defined.
 ## Regions
 
 - The world model has exactly one root region.
+- A region has a name.
 - A region may contain sub-regions.
   Regions form a tree of any depth.
 - Every hex is defined in exactly one region of the tree.
@@ -184,3 +185,30 @@ Example:
 | Hex `(2,0)` in R             | `uncontrolled`     | `uncontrolled` |
 | City C in `(2,0)`            | (nothing)          | `uncontrolled` |
 | Inn I in C                   | Polity B           | Polity B |
+
+## Example: an island
+
+A world of seven hexes: one hex of land, defined in sub-region Olly, ringed by the six hexes of coastal waters around it, defined in the root region.
+The names and values are examples, not values for every game.
+
+| Region    | Parent    | Terrain         | Biome               | Land cover  | Controlled-by |
+| --------- | --------- | --------------- | ------------------- | ----------- | ------------- |
+| The World | (root)    | Coastal shallows | Temperate coastal  | Ocean water |               |
+| Olly      | The World | Plains          | Temperate grassland | Grassland   |               |
+
+| Hex       | Defined in | Terrain          | Biome               | Land cover  | Controlled-by  |
+| --------- | ---------- | ---------------- | ------------------- | ----------- | -------------- |
+| `(0,0)`   | Olly       | Plains           | Temperate grassland | Grassland   | `uncontrolled` |
+| `(1,-1)`  | The World  | Coastal shallows | Temperate coastal   | Ocean water | `uncontrolled` |
+| `(1,0)`   | The World  | Coastal shallows | Temperate coastal   | Ocean water | `uncontrolled` |
+| `(0,1)`   | The World  | Coastal shallows | Temperate coastal   | Ocean water | `uncontrolled` |
+| `(-1,1)`  | The World  | Coastal shallows | Temperate coastal   | Ocean water | `uncontrolled` |
+| `(-1,0)`  | The World  | Coastal shallows | Temperate coastal   | Ocean water | `uncontrolled` |
+| `(0,-1)`  | The World  | Coastal shallows | Temperate coastal   | Ocean water | `uncontrolled` |
+
+| Location | In hex  | Parent | Controlled-by  |
+| -------- | ------- | ------ | -------------- |
+| The City | `(0,0)` | (none) | `uncontrolled` |
+
+- No region, hex, or location sets controlled-by, so all are `uncontrolled`.
+- Every other coordinate is a hole.
