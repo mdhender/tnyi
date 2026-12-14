@@ -13,11 +13,11 @@ For a second game, repeat this guide with a different directory, user, port, and
 You need:
 
 - A droplet running Ubuntu, which you can reach over SSH as a user with `sudo`.
-- A domain name for the game, such as `game.example.com`, with a DNS `A` record pointing at the droplet.
+- A DNS `A` record pointing the game's domain, `tnyi.pbbgaming.com`, at the droplet.
 - Ports 80 and 443 open to the droplet, in its cloud firewall and in `ufw` if you use it.
 - On your own machine: the T'Nyi source, Go, and Node.js with npm.
 
-The commands below use `game.example.com` and a droplet login of `you@droplet`; replace them with your own.
+The commands below use a droplet login of `you@droplet`; replace it with your own.
 
 ## Steps
 
@@ -99,7 +99,7 @@ APP_NAME="T'Nyi"
 APP_ENV=production
 APP_DEBUG=false
 APP_KEY=base64:...
-APP_URL=https://game.example.com
+APP_URL=https://tnyi.pbbgaming.com
 DATABASE_URL=sqlite:storage/database.sqlite
 ```
 
@@ -159,7 +159,7 @@ The package runs Caddy as a systemd service.
 Replace the contents of `/etc/caddy/Caddyfile` with:
 
 ```text
-game.example.com {
+tnyi.pbbgaming.com {
 	reverse_proxy 127.0.0.1:8000
 }
 ```
@@ -173,10 +173,10 @@ sudo systemctl reload caddy
 Check the game from your own machine:
 
 ```shell
-curl -i https://game.example.com/up
+curl -i https://tnyi.pbbgaming.com/up
 ```
 
-Then open `https://game.example.com` in a browser and sign in as the administrator.
+Then open `https://tnyi.pbbgaming.com` in a browser and sign in as the administrator.
 
 {{% /steps %}}
 

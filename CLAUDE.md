@@ -13,6 +13,8 @@ The module is `github.com/mdhender/tnyi`; never derive names from the local dire
 `go.mod` doubles as the Hugo module file, so Hextra is pulled in as a Hugo module, not as a Git submodule or a copied theme.
 
 The application is built with Laravel for Go (Laravel's Go backend, module `go.laravel.com`; not the PHP framework) with a SQLite datastore.
+The game is served at `https://tnyi.pbbgaming.com`; use that address in examples, not a placeholder.
+The web interface is built with Inertia, React, and the Tailwind Catalyst UI kit, the same as esv1, and follows esv1's screens and labels (such as signing in at `/login` and the sidebar's **Administration** section) unless the project owner says otherwise.
 `~/Software/mdhender/ec/esv1` is an example of a Laravel for Go application; read it to learn the framework's conventions, but it is a different game, so never take rules or terms from it.
 That is an implementation detail: it belongs in the operator handbook and the agent reference, never in the rulebook.
 Each installation's datastore holds exactly one game; running a second game means a second installation.
