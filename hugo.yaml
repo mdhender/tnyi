@@ -1,0 +1,65 @@
+baseURL: http://localhost:1313/
+locale: en-US
+title: T'Nyi
+
+module:
+  imports:
+    - path: github.com/imfing/hextra
+
+enableRobotsTXT: true
+disableKinds: [taxonomy, term]
+enableGitInfo: false
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: false
+  highlight:
+    noClasses: false
+
+menu:
+  main:
+    - name: Rulebook
+      pageRef: /rulebook
+      weight: 10
+    - name: Game masters
+      pageRef: /gamemaster
+      weight: 20
+    - name: Administrators
+      pageRef: /admin
+      weight: 30
+    - name: Agents
+      pageRef: /agents
+      weight: 40
+    - name: Search
+      weight: 50
+      params:
+        type: search
+    - name: Theme
+      weight: 60
+      params:
+        type: theme-toggle
+
+params:
+  navbar:
+    displayTitle: true
+    displayLogo: false
+  page:
+    width: normal
+  theme:
+    default: system
+    displayToggle: true
+  search:
+    enable: true
+    type: flexsearch
+    flexsearch:
+      index: content
+  highlight:
+    copy:
+      enable: true
+      display: hover
+  editURL:
+    enable: false
+  footer:
+    displayCopyright: true
+    displayPoweredBy: true
