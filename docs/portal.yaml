@@ -1,0 +1,19 @@
+# Extra configuration for the dev server behind an Amp orb portal:
+#   hugo server --buildDrafts --config hugo.yaml,portal.yaml --liveReloadPort 443 ...
+# Only `hugo server` reads `server`, and `hugo` builds without this file, so production is unchanged.
+#
+# Chrome holds the page's deferred scripts until its stylesheets and head script arrive.
+# That costs a third round trip on every page load.
+# Preloading them from the HTML response's headers starts them in the second.
+# The livereload URL depends on --liveReloadPort and the base URL's path.
+# The flexsearch name carries a content hash, so update it when Hextra changes.
+server:
+  headers:
+    - for: "{/docs/,/docs/**/}"
+      values:
+        Link: >-
+          </docs/livereload.js?mindelay=10&v=2&port=443&path=docs/livereload>; rel=preload; as=script,
+          </docs/js/main.js>; rel=preload; as=script,
+          </docs/js/flexsearch.9f5b5908f93ae86f1ecd4b043b799f580c2d1654e703dd9357d568ac41b2547a.js>; rel=preload; as=script; crossorigin=anonymous,
+          </docs/en.search.js>; rel=preload; as=script,
+          </docs/en.search-dialog.js>; rel=preload; as=script
